@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
-)
+) 
 
 func Parse(w http.ResponseWriter, r *http.Request) {
 	//fmt.Fprintf(w, "Welcome to Go Web Server!")
@@ -14,6 +14,11 @@ func Parse(w http.ResponseWriter, r *http.Request) {
 
 	switch r.Method {
 	case "POST":
+		Read := r.Header.Get("Content-Type")
+		if Read != "application/x-www-form-urlencoded" {
+			w.WriteHeader(http.StatusUnsupportedMediaType)
+			fmt.Fprintf(w, "Media is not supported")
+		}
 		r.ParseForm()
 
 		username := r.FormValue("username")

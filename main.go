@@ -11,6 +11,15 @@ func main() {
 	http.HandleFunc("/headers", Header)
 	http.HandleFunc("/form", Parse)
 	http.HandleFunc("/status", Query)
-	fmt.Println("Server is running at http://localhost:3000")
-	http.ListenAndServe(":3000", nil)
+	http.HandleFunc("/render", Template)
+
+	apiMux := http.NewServeMux()
+	apiMux.HandleFunc("/v1/ping", pingHandler)
+	apiMux.HandleFunc("/v1/greet", greetHandler)
+	mainMux := http.NewServeMux()
+	mainMux.Handle("/api/", http.StripPrefix("/api", apiMux))
+	// http.ListenAndServe(":8080", mainMux)
+
+	fmt.Println("Server is running at http://localhost:8080")
+	http.ListenAndServe(":8080", nil)
 }

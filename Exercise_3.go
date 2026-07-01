@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 )
+
 func Header(w http.ResponseWriter, r *http.Request) {
 	Read := r.Header.Get("X-Custom-Token")
 	if Read == "" {

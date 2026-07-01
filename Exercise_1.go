@@ -6,7 +6,7 @@ import (
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "Welcome to go Web Server")
+	// fmt.Fprintf(w, "Welcome to go Web Server")
 
 	switch r.Method {
 	case "GET":
